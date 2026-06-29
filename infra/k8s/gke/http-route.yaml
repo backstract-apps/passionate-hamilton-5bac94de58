@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: passionate-hamilton-5bac94de58-route
+  namespace: apps-dev
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /ap-southeast-2-backstractelb-f2ae4e-coll-0601fac5cbdd4c5bb3dada823c603427
+      backendRefs:
+        - name: passionate-hamilton-5bac94de58-srv
+          port: 80

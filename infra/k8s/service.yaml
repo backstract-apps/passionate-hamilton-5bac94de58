@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: passionate-hamilton-5bac94de58-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: passionate-hamilton-5bac94de58
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
